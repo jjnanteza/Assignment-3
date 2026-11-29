@@ -4,23 +4,17 @@ let express = require('express');
 let path = require('path');
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
-let session = require('express-session');
-let passport = require('passport');
-let passportLocal = require('passport-local');
-let cors = require('cors');
-let localStrategy = passportLocal.Strategy;
-let flash = require('connect-flash');
+
 
 // route modules for home page and crud routes
 let indexRouter = require('../routes/index');
 let carsRouter = require('../routes/car');
-const { title } = require('process');
 
 // initialize express application
 let app = express();
 
 
-// connect to mongodb using mongoose and the uri deifined in config/db.js
+// connect to mongodb using mongoose and the URI defined in config/db.js
 const mongoose = require('mongoose');
 let DB = require('./db');
 mongoose.connect(DB.URI);
@@ -30,20 +24,6 @@ mongoDB.once('open', () => {
   console.log('Connected to MongoDB')
 });
 
-//Session
-app.use(session({
-  secret:"Somesecret",
-  saveUninitialized: false,
-  resave:false
-}));
-
-
-//initialize flash
-app.use(flash());
-
-//Initialize the passport
-app.use(passport.initialize());
-app.use(passport.session());
 
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));

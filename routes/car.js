@@ -115,7 +115,7 @@ router.get('/delete/:id', async(req,res,next) => {
 
     try{
         let id= req.params.id;
-        Car.deleteOne({_id:id}).then(() => {
+        await Car.deleteOne({_id:id}).then(() => {
             res.redirect('/cars')
 
         })

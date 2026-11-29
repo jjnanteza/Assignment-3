@@ -17,6 +17,6 @@ let carModel= mongoose.Schema(
         collection: "cars"
     }
 );
-// export the moongose model for routes
+// export the mongoose model for routes
 module.exports=mongoose.model('car', carModel)
 
